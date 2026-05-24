@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taein's Useful & Useless Hub</title>
+    <style>
+        /* 글로벌 테마 및 배경 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a 70%);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 0;
+            box-sizing: border-box;
+        }
+
+        /* 최상단 제작자 네온 배지 */
+        .main-creator-badge {
+            font-size: 0.9.rem;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.05em;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+        }
+
+        /* 두 카드를 가로로 배치하는 그리드 (모바일에선 자동 세로 정렬) */
+        .dashboard {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+            padding: 0 1rem;
+            box-sizing: border-box;
+        }
+
+        /* 공통 카드 스타일 */
+        .container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        /* 텍스트 내용 박스 */
+        .advice-box {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.5;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f1f5f9;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 강아지 이미지 박스 */
+        .dog-box {
+            min-height: 160px;
+            max-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.4);
+        }
+
+        .dog-box img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* 공통 버튼 스타일 */
+        button {
+            color: #ffffff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        /* 조언 버튼 색상 */
+        #next-btn {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+        }
+
+        /* 강아지 버튼 색상 */
+        #dog-btn {
+            background: linear-gradient(135deg, #34d399, #059669);
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        button:disabled {
+            background: #475569 !important;
+            box-shadow: none !important;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* 카운터 상태 표시 */
+        .status {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* 카드 내부 하단 제작자 표기 */
+        .card-footer-badge {
+            font-size: 0.75rem;
+            color: #475569;
+            margin-top: 1.5rem;
+            text-align: right;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 최상단 메인 제작자 배지 -->
+    <div class="main-creator-badge">제작자: 김태인</div>
+
+    <div class="dashboard">
+        
+        <!-- 왼쪽 카드: 랜덤 조언 -->
+        <div class="container">
+            <h1>Wise Sayings</h1>
+            <div id="advice" class="advice-box">Loading...</div>
+            <button id="next-btn" onclick="fetchUniqueAdvice()">Get New Advice</button>
+            <div id="status" class="status"></div>
+            <div class="card-footer-badge">제작자: 김태인</div>
+        </div>
+
+        <!-- 오른쪽 카드: 쓸데없는 강아지 사진 -->
+        <div class="container">
+            <h1>Useless Dog Photo</h1>
+            <div id="dog-box" class="dog-box">Loading...</div>
+            <button id="dog-btn" onclick="fetchUniqueDog()">쓸데없는 강아지 사진 보기</button>
+            <div id="dog-status" class="status"></div>
+            <!-- 2. 강아지 카드 내부에도 제작자 표기 추가 -->
+            <div class="card-footer-badge">제작자: 김태인</div>
+        </div>
+
+    </div>
+
+    <script>
+        // 로컬스토리지 키 설정
+        const ADVICE_KEY = "viewed_advice_ids";
+        const DOG_KEY = "viewed_dog_urls";
+
+        // 기록 로드/저장 공통 함수
+        function getHistory(key) {
+            const history = localStorage.getItem(key);
+            return history ? JSON.parse(history) : [];
+        }
+        function saveHistory(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // 1. 조언 가져오기 로직 (중복 제거)
+        async function fetchUniqueAdvice() {
+            const adviceElement = document.getElementById("advice");
+            const statusElement = document.getElementById("status");
+            const button = document.getElementById("next-btn");
+
+            button.disabled = true;
+            adviceElement.innerText = "Searching...";
+
+            const history = getHistory(ADVICE_KEY);
+            const url = "https://api.adviceslip.com/advice";
+            
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(`${url}?_=${Date.now()}`);
+                    if (!response.ok) continue;
+
+                    const data = await response.json();
+                    const slipId = data.slip.id;
+                    const adviceText = data.slip.advice;
+
+                    if (history.includes(slipId)) continue;
+
+                    history.push(slipId);
+                    saveHistory(ADVICE_KEY, history);
+
+                    adviceElement.innerText = `"${adviceText}"`;
+                    statusElement.innerText = `Total Collected: ${history.length}`;
+                    button.disabled = false;
+                    return;
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+            adviceElement.innerText = "Could not find new advice. Try again!";
+            button.disabled = false;
+        }
+
+        // 2. 강아지 사진 가져오기 로직 (중복 제거 구현)
+        async function fetchUniqueDog() {
+            const dogBox = document.getElementById("dog-box");
+            const statusElement = document.getElementById("dog-status");
+            const button = document.getElementById("dog-btn");
+
+            button.disabled = true;
+            dogBox.innerText = "Bringing a dog...";
+
+            const history = getHistory(DOG_KEY);
+            const url = "https://dog.ceo/api/breeds/image/random";
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    // 캐싱 방지용 파라미터 유도
+                    const response = await fetch(`${url}?_=${Date.now()}`);
+                    if (!response.ok) continue;
+
+                    const data = await response.json();
+                    const dogUrl = data.message; // 이미지 주소 추출
+
+                    // 이미 본 사진 주소라면 패스하고 다음 루프 실행
+                    if (history.includes(dogUrl)) {
+                        console.log("[Duplicate Dog] Skipping seen image...");
+                        continue;
+                    }
+
+                    history.push(dogUrl);
+                    saveHistory(DOG_KEY, history);
+
+                    // 화면에 이미지 렌더링
+                    dogBox.innerHTML = `<img src="${dogUrl}" alt="Random Dog">`;
+                    statusElement.innerText = `Total Dogs Seen: ${history.length}`;
+                    button.disabled = false;
+                    return;
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+            dogBox.innerText = "Failed to find a new dog. Try again!";
+            button.disabled = false;
+        }
+
+        // 페이지 켜지자마자 두 기능 초기 실행
+        fetchUniqueAdvice();
+        fetchUniqueDog();
+    </script>
+</body>
+</html>
